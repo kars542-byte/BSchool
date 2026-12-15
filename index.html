@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brother's School Basketball | Alto Rendimiento y Franquicia Nacional</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Deportiva y Agresiva -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,900;1,900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#9B0018',
+                            darkred: '#5C000E',
+                            gold: '#FFD000',
+                            black: '#0A0A0A',
+                            gray: '#1A1A1A'
+                        }
+                    },
+                    fontFamily: {
+                        sport: ['Montserrat', 'sans-serif'],
+                        sub: ['Oswald', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0A0A;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+        .text-stroke {
+            -webkit-text-stroke: 1.5px #000;
+            text-shadow: 3px 3px 0px #9B0018;
+        }
+        .gold-glow {
+            text-shadow: 0 0 15px rgba(255, 208, 0, 0.6);
+        }
+        .card-border {
+            border: 2px solid #FFD000;
+            box-shadow: 0 0 15px rgba(255, 208, 0, 0.2), inset 0 0 15px rgba(155, 0, 24, 0.4);
+        }
+        .bg-grid {
+            background-image: linear-gradient(rgba(155, 0, 24, 0.15) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(155, 0, 24, 0.15) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .btn-pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            50% { transform: scale(1.03); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+        }
+    </style>
+</head>
+<body class="bg-grid selection:bg-brand-gold selection:text-black">
+
+    <!-- BARRA SUPERIOR DE CONTACTO -->
+    <div class="bg-brand-red text-white text-xs md:text-sm py-2 px-4 border-b border-brand-gold">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center space-x-4 font-sub tracking-wider">
+                <span><i class="fas fa-phone-alt text-brand-gold mr-1"></i> Informes: <strong>940 291 212</strong></span>
+                <span class="hidden md:inline"><i class="fas fa-map-marker-alt text-brand-gold mr-1"></i> Sede: Colegio Claretiano - San Miguel (Av. Parque de las Leyendas 555)</span>
+            </div>
+            <div class="flex items-center space-x-3">
+                <!-- EDITAR AQUÍ: Pon el link real de Facebook -->
+                <a href="https://www.facebook.com" target="_blank" class="hover:text-brand-gold transition" title="Facebook"><i class="fab fa-facebook text-base"></i></a>
+                <a href="https://wa.me/51940291212?text=Hola%20Brother's%20School,%20quiero%20informes%20sobre%20el%20Verano%202027" target="_blank" class="bg-green-500 text-white font-bold px-3 py-0.5 rounded text-xs hover:bg-green-600 transition"><i class="fab fa-whatsapp mr-1"></i>WhatsApp Directo</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="sticky top-0 z-50 bg-brand-black/95 backdrop-blur border-b-2 border-brand-gold shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-3">
+                <div class="w-12 h-12 rounded-full bg-brand-red border-2 border-brand-gold flex items-center justify-center shadow-lg">
+                    <span class="font-sport font-black text-brand-gold text-xl tracking-tighter">MB</span>
+                </div>
+                <div>
+                    <h1 class="font-sport font-black text-lg md:text-xl leading-none tracking-tight text-white">BROTHER'S <span class="text-brand-gold">SCHOOL</span></h1>
+                    <p class="font-sub text-xs text-gray-300 tracking-widest uppercase">Basketball • Disciplina y Éxito</p>
+                </div>
+            </a>
+
+            <div class="hidden lg:flex items-center space-x-6 font-sub text-sm tracking-wider uppercase">
+                <a href="#inicio" class="hover:text-brand-gold transition">Inicio</a>
+                <a href="#filosofia" class="hover:text-brand-gold transition">Misión / Visión</a>
+                <a href="#franquicia" class="hover:text-brand-gold transition">Franquicia Nacional</a>
+                <a href="#programas" class="hover:text-brand-gold transition">Verano 2027</a>
+                <a href="#galeria" class="hover:text-brand-gold transition">Galería & Videos</a>
+                <a href="#contacto" class="bg-brand-gold text-black font-black px-4 py-2 rounded hover:bg-yellow-400 transition shadow-md">¡Quiero Inscribirme!</a>
+            </div>
+
+            <button id="mobile-menu-btn" class="lg:hidden text-brand-gold text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-brand-gray border-t border-brand-red px-4 py-4 space-y-3 font-sub uppercase">
+            <a href="#inicio" class="block py-1 hover:text-brand-gold">Inicio</a>
+            <a href="#filosofia" class="block py-1 hover:text-brand-gold">Misión / Visión</a>
+            <a href="#franquicia" class="block py-1 hover:text-brand-gold">Franquicia Nacional</a>
+            <a href="#programas" class="block py-1 hover:text-brand-gold">Verano 2027</a>
+            <a href="#galeria" class="block py-1 hover:text-brand-gold">Galería & Videos</a>
+            <a href="#contacto" class="block bg-brand-gold text-black font-black text-center py-2 rounded mt-2">¡Quiero Inscribirme!</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="inicio" class="relative min-h-[85vh] flex items-center overflow-hidden border-b-4 border-brand-gold">
+        <!-- Fondo con degradado e imagen de flyer -->
+        <div class="absolute inset-0 z-0">
+            <!-- EDITAR AQUÍ: Puedes reemplazar esta URL por tu flyer principal o una foto del equipo -->
+            <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=1920&auto=format&fit=crop" alt="Basketball Background" class="w-full h-full object-cover opacity-30">
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-black via-brand-black/90 to-brand-red/60"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 py-16 grid md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-8 space-y-6">
+                <div class="inline-flex items-center space-x-2 bg-brand-red/80 border border-brand-gold px-4 py-1 rounded-full text-xs md:text-sm font-bold text-brand-gold uppercase tracking-widest">
+                    <i class="fas fa-trophy"></i>
+                    <span>Formando Jugadores, Construyendo Familia</span>
+                </div>
+
+                <h2 class="font-sport font-black text-4xl sm:text-6xl lg:text-7xl leading-none uppercase">
+                    ¡FORJAMOS <span class="text-brand-gold gold-glow">CAMPEONES</span><br>
+                    Y LÍDERES EN LA CANCHA!
+                </h2>
+
+                <p class="text-gray-200 text-lg md:text-xl max-w-2xl font-medium leading-relaxed">
+                    Bienvenido a <strong class="text-brand-gold">Brother's School Basketball</strong>. Somos una academia de alto rendimiento en Perú con múltiples campeonatos nacionales y proyección internacional. No solo enseñamos básquet: forjamos <strong class="text-white underline decoration-brand-gold">disciplina, carácter y resultados</strong>.
+                </p>
+
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <a href="#contacto" class="bg-brand-gold text-black font-sport font-black text-lg px-8 py-4 rounded-lg hover:bg-yellow-400 transition transform hover:-translate-y-1 shadow-xl flex items-center gap-2">
+                        <i class="fas fa-basketball-ball"></i> INSCRÍBETE AL VERANO 2027
+                    </a>
+                    <a href="https://wa.me/51940291212?text=Hola%20Prof.%20Manuel%20Brice%C3%B1o,%20vengo%20de%20la%20web%20y%20quiero%20consultar%20horarios%20y%20precios." target="_blank" class="bg-green-600 hover:bg-green-500 text-white font-sport font-black text-lg px-6 py-4 rounded-lg transition border-2 border-green-400 flex items-center gap-2">
+                        <i class="fab fa-whatsapp text-2xl"></i> Consultar Horarios
+                    </a>
+                </div>
+
+                <!-- Estadísticas rápidas -->
+                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-gray-700 max-w-lg">
+                    <div>
+                        <span class="block font-sport font-black text-3xl text-brand-gold">+7</span>
+                        <span class="text-xs uppercase font-sub text-gray-300">Campeonatos Liga</span>
+                    </div>
+                    <div>
+                        <span class="block font-sport font-black text-3xl text-brand-gold">100%</span>
+                        <span class="text-xs uppercase font-sub text-gray-300">Formación Integral</span>
+                    </div>
+                    <div>
+                        <span class="block font-sport font-black text-3xl text-brand-gold">1A1</span>
+                        <span class="text-xs uppercase font-sub text-gray-300">Entrenamiento VIP</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta lateral estilo Flyer -->
+            <div class="md:col-span-4">
+                <div class="card-border bg-brand-black/90 rounded-2xl p-6 relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 bg-brand-red text-brand-gold rounded-full w-24 h-24 flex items-end justify-center p-3 font-black text-xs rotate-12 border-2 border-brand-gold">
+                        ¡CUPOS LIMITADOS!
+                    </div>
+                    <h3 class="font-sub text-brand-gold text-xl uppercase tracking-wider">Programa Estrella</h3>
+                    <p class="font-sport font-black text-2xl text-white mt-1">SUMMER PERFORMANCE 2027</p>
+                    <ul class="mt-4 space-y-2 text-sm text-gray-200">
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-brand-gold"></i> Máximo 10 alumnos por clase (VIP)</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-brand-gold"></i> Sede: Colegio Claretiano - San Miguel</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-brand-gold"></i> Martes y Jueves (Turno Mañana / Tarde)</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-brand-gold"></i> Descuento 10% para 2do hermano</li>
+                    </ul>
+                    <div class="mt-6 bg-brand-red p-3 rounded-lg border border-brand-gold text-center">
+                        <p class="text-xs uppercase font-sub text-gray-200">Preventa Exclusiva Diciembre</p>
+                        <p class="font-sport font-black text-2xl text-brand-gold">5% DSCTO PAGO ANTICIPADO</p>
+                    </div>
+                    <a href="#contacto" class="mt-4 block text-center bg-brand-gold text-black font-bold py-2.5 rounded hover:bg-white transition">
+                        ¡Asegura tu Cupo Aquí!
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MISIÓN, VISIÓN Y VALORES -->
+    <section id="filosofia" class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="text-center mb-14">
+            <span class="font-sub text-brand-gold uppercase tracking-widest text-sm">Nuestra Identidad</span>
+            <h2 class="font-sport font-black text-3xl md:text-5xl uppercase mt-1">FILOSOFÍA <span class="text-brand-red">BROTHER'S SCHOOL</span></h2>
+            <p class="text-gray-400 max-w-2xl mx-auto mt-2">Más que una escuela de básquet, somos una familia enfocada en la excelencia deportiva y humana.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Misión -->
+            <div class="card-border bg-brand-gray/90 rounded-xl p-8 flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-lg bg-brand-red flex items-center justify-center text-brand-gold text-2xl mb-5 border border-brand-gold">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="font-sport font-black text-2xl uppercase text-brand-gold">Misión</h3>
+                    <p class="text-gray-300 mt-3 leading-relaxed">
+                        Formar jugadores de básquetbol de alto nivel mediante una metodología técnica, física y táctica personalizada, inculcando valores de <strong>disciplina, respeto, trabajo en equipo y familia</strong>, para que cada alumno alcance su máximo potencial en la cancha y en la vida.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-gray-700 font-sub text-brand-gold text-sm uppercase">
+                    #Disciplina • Trabajo • Resultados
+                </div>
+            </div>
+
+            <!-- Visión -->
+            <div class="card-border bg-brand-gray/90 rounded-xl p-8 flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-lg bg-brand-red flex items-center justify-center text-brand-gold text-2xl mb-5 border border-brand-gold">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 class="font-sport font-black text-2xl uppercase text-brand-gold">Visión</h3>
+                    <p class="text-gray-300 mt-3 leading-relaxed">
+                        Consolidarnos como la academia líder y referente de básquetbol formativo y competitivo en el Perú, conquistando campeonatos a nivel nacional e internacional, y estableciendo una red de <strong>franquicias deportivas</strong> que expanda nuestra mística ganadora a cada región del país.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-gray-700 font-sub text-brand-gold text-sm uppercase">
+                    Proyección Nacional e Internacional
+                </div>
+            </div>
+
+            <!-- ADN Ganador -->
+            <div class="card-border bg-brand-red/40 rounded-xl p-8 flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-lg bg-brand-gold flex items-center justify-center text-black text-2xl mb-5">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3 class="font-sport font-black text-2xl uppercase text-brand-gold">ADN Ganador</h3>
+                    <p class="text-gray-200 mt-3 leading-relaxed">
+                        Liderados por el <strong>Prof. Manuel Briceño</strong>, hemos formado jugadores de Liga de Lima y Campeonatos Nacionales (como Darwin Escobar y Memo Vásquez). Buscamos ganar torneos, pero sobre todo construir carácter y personalidad en cada niño y adolescente.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-brand-gold/40 font-sub text-brand-gold text-sm uppercase">
+                    Brother's Means Family
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN FRANQUICIA NACIONAL (PROPUESTA DE NEGOCIO) -->
+    <section id="franquicia" class="py-16 bg-gradient-to-b from-brand-darkred/40 via-brand-black to-brand-black border-y-2 border-brand-gold/50 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <span class="bg-brand-gold text-black font-sport font-black text-xs px-3 py-1 rounded uppercase">Oportunidad de Expansión</span>
+                    <h2 class="font-sport font-black text-3xl md:text-5xl uppercase leading-tight">
+                        ¿QUIERES LLEVAR EL <span class="text-brand-gold">MODELO BROTHER'S SCHOOL</span> A TU CIUDAD?
+                    </h2>
+                    <p class="text-gray-300 text-lg">
+                        Nuestro equipo de entrenamiento ha demostrado un modelo exitoso en San Miguel y Lima. Ahora abrimos la convocatoria para <strong>inversionistas, entrenadores y socios estratégicos</strong> que deseen implementar nuestra franquicia deportiva a nivel nacional.
+                    </p>
+                    <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                        <div class="bg-brand-gray p-4 rounded-lg border-l-4 border-brand-gold">
+                            <h4 class="font-sub font-bold text-brand-gold uppercase">Metodología Probada</h4>
+                            <p class="text-sm text-gray-300 mt-1">Programas EFTI, FIT Básquet, Academia y VIP con resultados comprobados.</p>
+                        </div>
+                        <div class="bg-brand-gray p-4 rounded-lg border-l-4 border-brand-gold">
+                            <h4 class="font-sub font-bold text-brand-gold uppercase">Marca y Respaldo</h4>
+                            <p class="text-sm text-gray-300 mt-1">Identidad consolidada, palmarés de campeonatos y equipo técnico de primer nivel.</p>
+                        </div>
+                        <div class="bg-brand-gray p-4 rounded-lg border-l-4 border-brand-gold">
+                            <h4 class="font-sub font-bold text-brand-gold uppercase">Proyección Internacional</h4>
+                            <p class="text-sm text-gray-300 mt-1">Viajes internacionales y torneos de alto rendimiento para los alumnos.</p>
+                        </div>
+                        <div class="bg-brand-gray p-4 rounded-lg border-l-4 border-brand-gold">
+                            <h4 class="font-sub font-bold text-brand-gold uppercase">Soporte Integral</h4>
+                            <p class="text-sm text-gray-300 mt-1">Capacitación técnica, plana docente, marketing y gestión operativa.</p>
+                        </div>
+                    </div>
+                    <div class="pt-4">
+                        <a href="https://wa.me/51940291212?text=Hola,%20me%20interesa%20obtener%20informaci%C3%B3n%20para%20adquirir%20la%20Franquicia%20de%20Brother's%20School%20Basketball%20en%20mi%20ciudad." target="_blank" class="inline-flex items-center gap-3 bg-brand-gold text-black font-sport font-black px-6 py-3 rounded-lg hover:bg-yellow-400 transition">
+                            <i class="fab fa-whatsapp text-xl"></i> POSTULAR A FRANQUICIA NACIONAL
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Logros / Campeones -->
+                <div class="lg:col-span-5">
+                    <div class="card-border bg-brand-gray rounded-2xl p-6">
+                        <h3 class="font-sport font-black text-2xl text-center text-brand-gold uppercase mb-4">NUESTROS CAMPEONES</h3>
+                        <div class="space-y-4">
+                            <div class="bg-brand-black p-4 rounded-lg border border-brand-red flex justify-between items-center">
+                                <div>
+                                    <span class="text-xs font-sub text-brand-gold uppercase">Jugador Destacado</span>
+                                    <h4 class="font-sport font-black text-lg text-white">DARWIN ESCOBAR</h4>
+                                    <p class="text-xs text-gray-300">4x Campeonatos de Liga • MVP Reciente</p>
+                                </div>
+                                <i class="fas fa-medal text-brand-gold text-3xl"></i>
+                            </div>
+                            <div class="bg-brand-black p-4 rounded-lg border border-brand-red flex justify-between items-center">
+                                <div>
+                                    <span class="text-xs font-sub text-brand-gold uppercase">Jugador Destacado</span>
+                                    <h4 class="font-sport font-black text-lg text-white">MEMO VÁSQUEZ</h4>
+                                    <p class="text-xs text-gray-300">7x Campeonatos de Liga • 4x MVP</p>
+                                </div>
+                                <i class="fas fa-trophy text-brand-gold text-3xl"></i>
+                            </div>
+                            <div class="bg-brand-black p-4 rounded-lg border border-brand-gold/50 text-center">
+                                <p class="font-sub text-sm text-gray-300 uppercase">Objetivo 2027:</p>
+                                <p class="font-sport font-black text-xl text-brand-gold">"GANAR CAMPEONATOS A NIVEL INTERNACIONAL"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRAMAS Y TALLERES VERANO 2027 -->
+    <section id="programas" class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="text-center mb-14">
+            <span class="font-sub text-brand-gold uppercase tracking-widest text-sm">Temporada Verano 2027</span>
+            <h2 class="font-sport font-black text-3xl md:text-5xl uppercase mt-1">TALLERES Y <span class="text-brand-gold">HORARIOS</span></h2>
+            <p class="text-gray-400 max-w-2xl mx-auto mt-2">Elige el programa según la edad y nivel de tu hijo(a). Frecuencia de 2 a 3 días por semana.</p>
+        </div>
+
+        <!-- Grid de Programas -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Academia -->
+            <div class="bg-brand-gray border-2 border-gray-700 hover:border-brand-gold rounded-xl p-6 transition flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start">
+                        <h3 class="font-sport font-black text-xl text-brand-gold uppercase">ACADEMIA</h3>
+                        <span class="bg-brand-red text-white text-xs font-bold px-2 py-1 rounded">S/ 300 / mes</span>
+                    </div>
+                    <p class="text-sm text-gray-300 mt-2">Formación técnica fundamental y desarrollo motriz para iniciar en el básquetbol.</p>
+                    <ul class="mt-4 text-xs text-gray-300 space-y-1 font-sub">
+                        <li><i class="fas fa-clock text-brand-gold mr-1"></i> Turno Tarde: 4:00 a 6:40 p.m.</li>
+                        <li><i class="fas fa-users text-brand-gold mr-1"></i> Varones y Damas por edades</li>
+                    </ul>
+                </div>
+                <a href="#contacto" class="mt-6 block text-center bg-brand-red hover:bg-brand-gold hover:text-black font-bold py-2 rounded transition">Consultar Horario</a>
+            </div>
+
+            <!-- EFTI -->
+            <div class="bg-brand-gray border-2 border-brand-gold rounded-xl p-6 transition flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start">
+                        <h3 class="font-sport font-black text-xl text-brand-gold uppercase">EFTI</h3>
+                        <span class="bg-brand-gold text-black text-xs font-black px-2 py-1 rounded">S/ 350 / mes</span>
+                    </div>
+                    <p class="text-sm text-gray-300 mt-2"><strong>Escuela de Fundamentos Técnicos Individuales.</strong> Drible, pase, tiro, juego de pies y lectura de juego.</p>
+                    <ul class="mt-4 text-xs text-gray-300 space-y-1 font-sub">
+                        <li><i class="fas fa-clock text-brand-gold mr-1"></i> Lunes, Miércoles y Viernes</li>
+                        <li><i class="fas fa-map-marker-alt text-brand-gold mr-1"></i> Parque Chicana, San Miguel</li>
+                    </ul>
+                </div>
+                <a href="#contacto" class="mt-6 block text-center bg-brand-red hover:bg-brand-gold hover:text-black font-bold py-2 rounded transition">Consultar Horario</a>
+            </div>
+
+            <!-- FIT BASQUET -->
+            <div class="bg-brand-gray border-2 border-gray-700 hover:border-brand-gold rounded-xl p-6 transition flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start">
+                        <h3 class="font-sport font-black text-xl text-brand-gold uppercase">FIT BÁSQUET</h3>
+                        <span class="bg-brand-red text-white text-xs font-bold px-2 py-1 rounded">S/ 300 / mes</span>
+                    </div>
+                    <p class="text-sm text-gray-300 mt-2">Trabajo Técnico-Físico. Mejora tus fundamentos y condición física al siguiente nivel.</p>
+                    <ul class="mt-4 text-xs text-gray-300 space-y-1 font-sub">
+                        <li><i class="fas fa-clock text-brand-gold mr-1"></i> Martes y Jueves (3 grupos: 9:00 a 1:00 p.m.)</li>
+                        <li><i class="fas fa-map-marker-alt text-brand-gold mr-1"></i> Colegio Claretiano, San Miguel</li>
+                    </ul>
+                </div>
+                <a href="#contacto" class="mt-6 block text-center bg-brand-red hover:bg-brand-gold hover:text-black font-bold py-2 rounded transition">Consultar Horario</a>
+            </div>
+
+            <!-- Personalizado General / Lanzamiento -->
+            <div class="bg-brand-gray border-2 border-gray-700 hover:border-brand-gold rounded-xl p-6 transition flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start">
+                        <h3 class="font-sport font-black text-xl text-brand-gold uppercase">PERSONALIZADO</h3>
+                        <span class="bg-brand-red text-white text-xs font-bold px-2 py-1 rounded">S/ 600 - 800</span>
+                    </div>
+                    <p class="text-sm text-gray-300 mt-2">Desarrollo técnico integral o perfeccionamiento de lanzamiento. Máximo 10 alumnos por clase.</p>
+                    <ul class="mt-4 text-xs text-gray-300 space-y-1 font-sub">
+                        <li><i class="fas fa-clock text-brand-gold mr-1"></i> Martes y Jueves (9:00 a 1:00 p.m.)</li>
+                        <li><i class="fas fa-star text-brand-gold mr-1"></i> Grupos reducidos por edad</li>
+                    </ul>
+                </div>
+                <a href="#contacto" class="mt-6 block text-center bg-brand-red hover:bg-brand-gold hover:text-black font-bold py-2 rounded transition">Consultar Horario</a>
+            </div>
+
+            <!-- Super Exclusivo VIP -->
+            <div class="bg-gradient-to-br from-brand-red/60 to-brand-black border-2 border-brand-gold rounded-xl p-6 transition flex flex-col justify-between relative overflow-hidden">
+                <span class="absolute top-2 right-2 bg-brand-gold text-black text-[10px] font-black px-2 py-0.5 rounded uppercase">Alto Nivel</span>
+                <div>
+                    <h3 class="font-sport font-black text-xl text-brand-gold uppercase mt-2">SÚPER EXCLUSIVO VIP</h3>
+                    <p class="font-bold text-brand-gold text-lg">S/ 1,100 / mes</p>
+                    <p class="text-sm text-gray-200 mt-1">Programa de alto rendimiento con seguimiento integral y bloques de 30 min.</p>
+                    <ul class="mt-3 text-xs text-gray-200 space-y-1 font-sub">
+                        <li><i class="fas fa-crown text-brand-gold mr-1"></i> A cargo del Prof. Manuel Briceño</li>
+                        <li><i class="fas fa-basketball-ball text-brand-gold mr-1"></i> Drible, Shooting, Attack Rim, Táctica</li>
+                        <li><i class="fas fa-users text-brand-gold mr-1"></i> Máximo 10 alumnos por clase</li>
+                    </ul>
+                </div>
+                <a href="#contacto" class="mt-6 block text-center bg-brand-gold text-black font-black py-2 rounded hover:bg-white transition">¡Postular al VIP!</a>
+            </div>
+
+            <!-- Personalizado 1 a 1 -->
+            <div class="bg-brand-gray border-2 border-gray-700 hover:border-brand-gold rounded-xl p-6 transition flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start">
+                        <h3 class="font-sport font-black text-xl text-brand-gold uppercase">PERSONALIZADO 1 A 1</h3>
+                        <span class="bg-brand-red text-white text-xs font-bold px-2 py-1 rounded">S/ 150 / hora</span>
+                    </div>
+                    <p class="text-sm text-gray-300 mt-2">Entrenamiento individual 100% focalizado en las necesidades específicas del jugador.</p>
+                    <ul class="mt-4 text-xs text-gray-300 space-y-1 font-sub">
+                        <li><i class="fas fa-check text-brand-gold mr-1"></i> Horario a coordinar</li>
+                        <li><i class="fas fa-check text-brand-gold mr-1"></i> Campus de cierre de mes: S/ 150</li>
+                    </ul>
+                </div>
+                <a href="#contacto" class="mt-6 block text-center bg-brand-red hover:bg-brand-gold hover:text-black font-bold py-2 rounded transition">Reservar 1 a 1</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ZONA DE VIDEOS RECOMENDADOS Y GALERÍA DE FOTOS -->
+    <section id="galeria" class="py-20 bg-brand-gray/50 border-t-2 border-brand-red px-4">
+        <div class="max-w-7xl mx-auto">
+            <!-- Videos Recomendados -->
+            <div class="text-center mb-10">
+                <span class="font-sub text-brand-gold uppercase tracking-widest text-sm">Multimedia</span>
+                <h2 class="font-sport font-black text-3xl md:text-5xl uppercase mt-1">VIDEOS <span class="text-brand-red">DESTACADOS</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto mt-2">Momentos de entrenamiento, jugadas de alto rendimiento y victorias de nuestros equipos.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-16">
+                <!-- Video 1 -->
+                <div class="bg-black rounded-xl overflow-hidden border-2 border-brand-gold shadow-lg">
+                    <!-- EDITAR AQUÍ: Reemplazar por enlace de video de YouTube o archivo local .mp4 -->
+                    <div class="aspect-video flex flex-col items-center justify-center bg-gradient-to-br from-brand-red/40 to-black relative">
+                        <i class="fas fa-play-circle text-brand-gold text-6xl hover:scale-110 transition cursor-pointer"></i>
+                        <span class="mt-2 font-sub text-sm uppercase text-gray-300">Video de Entrenamiento Técnico (Reemplazar)</span>
+                    </div>
+                    <div class="p-4 flex justify-between items-center">
+                        <div>
+                            <h4 class="font-sport font-black text-white">ENTRENAMIENTO DE TIRO Y FUNDAMENTOS</h4>
+                            <p class="text-xs text-gray-400">Método EFTI en acción</p>
+                        </div>
+                        <span class="text-brand-gold font-bold text-xs uppercase">Recomendado</span>
+                    </div>
+                </div>
+
+                <!-- Video 2 -->
+                <div class="bg-black rounded-xl overflow-hidden border-2 border-brand-gold shadow-lg">
+                    <!-- EDITAR AQUÍ: Reemplazar por enlace de video -->
+                    <div class="aspect-video flex flex-col items-center justify-center bg-gradient-to-br from-brand-red/40 to-black relative">
+                        <i class="fas fa-play-circle text-brand-gold text-6xl hover:scale-110 transition cursor-pointer"></i>
+                        <span class="mt-2 font-sub text-sm uppercase text-gray-300">Resumen de Campeonato / Highlights (Reemplazar)</span>
+                    </div>
+                    <div class="p-4 flex justify-between items-center">
+                        <div>
+                            <h4 class="font-sport font-black text-white">RACHA GANADORA DE TORNEOS</h4>
+                            <p class="text-xs text-gray-400">Jugadas destacadas de nuestros campeones</p>
+                        </div>
+                        <span class="text-brand-gold font-bold text-xs uppercase">Highlights</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galería de Fotos (Entrenamientos / Victorias / Trofeos) -->
+            <div class="text-center mb-10">
+                <span class="font-sub text-brand-gold uppercase tracking-widest text-sm">Nuestra Historia</span>
+                <h2 class="font-sport font-black text-3xl md:text-4xl uppercase mt-1">FOTOS DE <span class="text-brand-gold">ENTRENAMIENTOS Y TROFEOS</span></h2>
+            </div>
+
+            <!-- 
+                NOTA PARA EL USUARIO: 
+                Aquí puedes reemplazar las URLs de las imágenes por tus propios flyers subidos a GitHub.
+                Ejemplo: src="img/flyer1.jpg" o src="img/trofeos.jpg"
+            -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Foto 1 -->
+                <div class="relative group rounded-xl overflow-hidden border-2 border-brand-red hover:border-brand-gold transition h-64">
+                    <img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?q=80&w=600&auto=format&fit=crop" alt="Entrenamiento 1" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    <span class="absolute bottom-3 left-3 font-sub text-xs uppercase text-brand-gold bg-black/70 px-2 py-1 rounded">Entrenamiento EFTI</span>
+                </div>
+                <!-- Foto 2 -->
+                <div class="relative group rounded-xl overflow-hidden border-2 border-brand-red hover:border-brand-gold transition h-64">
+                    <img src="https://images.unsplash.com/photo-1574623452334-1e0ac2b3ccb4?q=80&w=600&auto=format&fit=crop" alt="Trofeos" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    <span class="absolute bottom-3 left-3 font-sub text-xs uppercase text-brand-gold bg-black/70 px-2 py-1 rounded">Campeonatos Liga</span>
+                </div>
+                <!-- Foto 3 -->
+                <div class="relative group rounded-xl overflow-hidden border-2 border-brand-red hover:border-brand-gold transition h-64">
+                    <img src="https://images.unsplash.com/photo-1504450758481-7338eba7524a?q=80&w=600&auto=format&fit=crop" alt="Acción" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    <span class="absolute bottom-3 left-3 font-sub text-xs uppercase text-brand-gold bg-black/70 px-2 py-1 rounded">Alto Rendimiento VIP</span>
+                </div>
+                <!-- Foto 4 -->
+                <div class="relative group rounded-xl overflow-hidden border-2 border-brand-red hover:border-brand-gold transition h-64">
+                    <img src="https://images.unsplash.com/photo-1544919982-b61976f0ba43?q=80&w=600&auto=format&fit=crop" alt="Equipo" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    <span class="absolute bottom-3 left-3 font-sub text-xs uppercase text-brand-gold bg-black/70 px-2 py-1 rounded">Brother's Means Family</span>
+                </div>
+            </div>
+            <p class="text-center text-xs text-gray-400 mt-4">
+                * En la versión final de GitHub, sube tus flyers y fotos reales del equipo a la carpeta <code class="text-brand-gold">/img/</code> y actualiza las rutas.
+            </p>
+        </div>
+    </section>
+
+    <!-- ENTRENADOR PRINCIPAL -->
+    <section class="py-16 bg-brand-black border-y border-brand-gold px-4">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-8">
+            <!-- EDITAR AQUÍ: Foto del Prof. Manuel Briceño -->
+            <div class="w-48 h-48 md:w-64 md:h-64 rounded-full border-4 border-brand-gold overflow-hidden flex-shrink-0 shadow-2xl">
+                <img src="https://images.unsplash.com/photo-1577471488278-16eec37ffcc2?q=80&w=600&auto=format&fit=crop" alt="Prof. Manuel Briceño" class="w-full h-full object-cover">
+            </div>
+            <div class="text-center md:text-left">
+                <span class="font-sub text-brand-gold uppercase tracking-widest text-sm">Liderazgo y Experiencia</span>
+                <h2 class="font-sport font-black text-3xl md:text-4xl text-white uppercase mt-1">PROF. MANUEL BRICEÑO</h2>
+                <p class="font-sub text-brand-red text-lg uppercase font-bold">Director y Coordinador General de Brother's School</p>
+                <p class="text-gray-300 mt-3 text-sm md:text-base">
+                    Entrenador de Alto Rendimiento, Formador de Jugadores de Liga de Lima y Campeonatos Nacionales. Presidente de Brother's School Basketball. Su filosofía agresiva y disciplinada garantiza que cada alumno eleve su nivel competitivo.
+                </p>
+                <div class="mt-4 flex flex-wrap justify-center md:justify-start gap-2 text-xs font-bold uppercase">
+                    <span class="bg-brand-red px-3 py-1 rounded text-white">Alta Competencia</span>
+                    <span class="bg-brand-gold px-3 py-1 rounded text-black">Formación Integral</span>
+                    <span class="bg-green-700 px-3 py-1 rounded text-white">Viajes Internacionales</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE CONTACTO E INSCRIPCIÓN (WHATSAPP ENMASCARADO) -->
+    <section id="contacto" class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+            
+            <!-- Información de Contacto Directo -->
+            <div class="lg:col-span-5 space-y-6">
+                <span class="bg-brand-red text-brand-gold font-sub text-xs px-3 py-1 rounded uppercase font-bold">Inscripciones Abiertas</span>
+                <h2 class="font-sport font-black text-3xl md:text-5xl uppercase leading-tight">
+                    ¡DA EL SALTO A LA <span class="text-brand-gold">EXCELENCIA DEPORTIVA!</span>
+                </h2>
+                <p class="text-gray-300">
+                    Completa el formulario de la derecha y recibe atención inmediata para reservar tu vacante en el <strong>Verano 2027</strong> o consultar horarios por categoría. Tu apoyo hace la diferencia.
+                </p>
+
+                <div class="space-y-4 bg-brand-gray p-6 rounded-xl border border-brand-gold/40">
+                    <div class="flex items-start gap-4">
+                        <i class="fab fa-whatsapp text-green-400 text-2xl mt-1"></i>
+                        <div>
+                            <h4 class="font-sub text-brand-gold uppercase font-bold">WhatsApp Oficial</h4>
+                            <p class="text-lg font-bold">940 291 212</p>
+                            <p class="text-xs text-gray-400">Lunes a Sábado - Respuesta rápida</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i class="fas fa-map-marker-alt text-brand-gold text-2xl mt-1"></i>
+                        <div>
+                            <h4 class="font-sub text-brand-gold uppercase font-bold">Sede Principal</h4>
+                            <p class="text-sm text-gray-200">Colegio Claretiano - San Miguel<br>Av. Parque de las Leyendas 555</p>
+                            <p class="text-xs text-gray-400 mt-1">Sede alterna: Parque Chicana, San Miguel</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botón directo para los que prefieren hablar directo -->
+                <a href="https://wa.me/51940291212?text=Hola,%20quiero%20hablar%20directamente%20con%20un%20asesor%20de%20Brother's%20School%20Basketball." target="_blank" class="btn-pulse inline-flex items-center justify-center gap-3 w-full bg-green-600 hover:bg-green-500 text-white font-sport font-black text-lg py-4 rounded-xl transition border-2 border-green-400">
+                    <i class="fab fa-whatsapp text-2xl"></i> CHATEAR DIRECTO POR WHATSAPP
+                </a>
+            </div>
+
+            <!-- FORMULARIO INTELIGENTE (Enmascara el envío a WhatsApp) -->
+            <div class="lg:col-span-7">
+                <div class="card-border bg-brand-gray/90 rounded-2xl p-6 md:p-8 shadow-2xl">
+                    <h3 class="font-sport font-black text-2xl md:text-3xl uppercase text-brand-gold">SOLICITAR INFORMACIÓN Y RESERVAR CUPO</h3>
+                    <p class="text-sm text-gray-300 mt-1 mb-6">Déjanos tus datos y nuestro sistema te conectará al instante con un asesor para enviarte horarios y precios.</p>
+
+                    <form id="form-contacto" class="space-y-4">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-sub uppercase text-gray-300 mb-1">Nombre del Apoderado *</label>
+                                <input type="text" id="nombre" required placeholder="Ej. Carlos Pérez" class="w-full bg-brand-black border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-gold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-sub uppercase text-gray-300 mb-1">Correo Electrónico *</label>
+                                <input type="email" id="email" required placeholder="tucorreo@ejemplo.com" class="w-full bg-brand-black border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-gold">
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-sub uppercase text-gray-300 mb-1">Nombre y Edad del Alumno(a)</label>
+                                <input type="text" id="alumno" placeholder="Ej. Mateo Pérez - 11 años" class="w-full bg-brand-black border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-gold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-sub uppercase text-gray-300 mb-1">Programa de Interés</label>
+                                <select id="programa" class="w-full bg-brand-black border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-gold">
+                                    <option value="Información General / Horarios">Información General / Horarios</option>
+                                    <option value="Academia (S/300)">Academia (S/300)</option>
+                                    <option value="EFTI - Fundamentos (S/350)">EFTI - Fundamentos (S/350)</option>
+                                    <option value="FIT BÁSQUET (S/300)">FIT BÁSQUET (S/300)</option>
+                                    <option value="Personalizado General/Lanzamiento (S/600-800)">Personalizado General/Lanzamiento (S/600-800)</option>
+                                    <option value="Súper Exclusivo VIP (S/1,100)">Súper Exclusivo VIP (S/1,100)</option>
+                                    <option value="Personalizado 1 a 1 (S/150 hora)">Personalizado 1 a 1 (S/150 hora)</option>
+                                    <option value="Franquicia Nacional">Franquicia Nacional (Inversionistas)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-sub uppercase text-gray-300 mb-1">Mensaje Adicional / Consulta de Horarios</label>
+                            <textarea id="mensaje" rows="3" placeholder="Ej. Quisiera saber los horarios para turno tarde en San Miguel y si hay descuento por hermanos..." class="w-full bg-brand-black border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-gold"></textarea>
+                        </div>
+
+                        <div class="bg-brand-black/60 p-3 rounded border border-brand-red text-xs text-gray-300 flex items-center gap-2">
+                            <i class="fas fa-lock text-brand-gold"></i>
+                            <span>Tus datos están seguros. Al enviar, se generará una solicitud prioritaria para el administrador de Brother's School.</span>
+                        </div>
+
+                        <button type="submit" class="w-full bg-brand-gold hover:bg-yellow-400 text-black font-sport font-black text-xl py-4 rounded-xl transition shadow-xl flex items-center justify-center gap-2">
+                            <i class="fas fa-paper-plane"></i> ENVIAR SOLICITUD Y RECIBIR INFORMACIÓN
+                        </button>
+                    </form>
+
+                    <div id="form-success" class="hidden mt-4 p-4 bg-green-900/80 border border-green-400 rounded-lg text-center">
+                        <p class="font-bold text-green-300"><i class="fas fa-check-circle mr-2"></i> ¡Solicitud generada! Redirigiendo a WhatsApp...</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-black border-t-4 border-brand-gold py-10 px-4 text-center text-gray-400 text-sm">
+        <div class="max-w-7xl mx-auto space-y-4">
+            <div class="flex justify-center items-center space-x-2">
+                <span class="font-sport font-black text-2xl text-brand-gold">BROTHER'S SCHOOL BASKETBALL</span>
+            </div>
+            <p class="font-sub uppercase tracking-widest text-xs text-white">FORMACIÓN TÉCNICA • DISCIPLINA • RESULTADOS</p>
+            <p class="max-w-xl mx-auto text-xs">
+                Sede Principal: Colegio Claretiano - San Miguel (Av. Parque de las Leyendas 555) | Sede Alterna: Parque Chicana | WhatsApp: 940 291 212
+            </p>
+            <p class="text-xs text-gray-500 pt-4 border-t border-gray-800">
+                &copy; 2027 Brother's School Basketball - Todos los derechos reservados. Demo Web lista para GitHub Pages.
+            </p>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP SIEMPRE VISIBLE -->
+    <a href="https://wa.me/51940291212?text=Hola,%20estoy%20viendo%20la%20web%20de%20Brother's%20School%20y%20quiero%20informes%20de%20inscripci%C3%B3n." 
+       target="_blank" 
+       class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-400 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl border-2 border-white btn-pulse"
+       title="Consultar por WhatsApp">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Menú móvil
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Lógica del formulario enmascarado hacia WhatsApp
+        // El usuario no ve el número en el input; al enviar, se abre un mensaje estructurado al WhatsApp del admin.
+        document.getElementById('form-contacto').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nombre = document.getElementById('nombre').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const alumno = document.getElementById('alumno').value.trim();
+            const programa = document.getElementById('programa').value;
+            const mensaje = document.getElementById('mensaje').value.trim();
+
+            // Construir el mensaje estructurado para el administrador
+            let texto = `*NUEVA SOLICITUD WEB - BROTHER'S SCHOOL BASKETBALL*\n\n`;
+            texto += `*Apoderado:* ${nombre}\n`;
+            texto += `*Email:* ${email}\n`;
+            if (alumno) texto += `*Alumno(a):* ${alumno}\n`;
+            texto += `*Programa de interés:* ${programa}\n`;
+            if (mensaje) texto += `*Consulta:* ${mensaje}\n`;
+            texto += `\nQuedo a la espera de horarios, precios y disponibilidad. ¡Gracias!`;
+
+            const numeroAdmin = "51940291212"; // 940 291 212 (Perú)
+            const urlWhatsApp = `https://wa.me/${numeroAdmin}?text=${encodeURIComponent(texto)}`;
+
+            // Mostrar mensaje de éxito y abrir WhatsApp
+            const successDiv = document.getElementById('form-success');
+            successDiv.classList.remove('hidden');
+
+            setTimeout(() => {
+                window.open(urlWhatsApp, '_blank');
+                this.reset();
+                setTimeout(() => successDiv.classList.add('hidden'), 3000);
+            }, 600);
+        });
+    </script>
+</body>
+</html>
