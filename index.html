@@ -75,7 +75,7 @@
         .page-content { position: relative; z-index: 1; }
 
         /* ================================================================
-           CARRUSEL DE 10 BANNERS (en Inicio) — ajuste perfecto sin cortes
+           CARRUSEL DE 10 BANNERS (en Inicio)
            ================================================================ */
         .banners-carousel {
             position: relative;
@@ -208,6 +208,24 @@
             z-index: 2;
         }
 
+        /* Íconos sociales (barra superior) */
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.25);
+            color: #fff;
+            transition: all 0.2s;
+        }
+        .social-icon:hover {
+            background: #FFD000;
+            color: #0A0A0A;
+            transform: translateY(-2px);
+        }
+
         @media (max-width: 900px) {
             .banners-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         }
@@ -220,6 +238,7 @@
             .banners-dots button { width: 8px; height: 8px; }
             .banners-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
             body::before { background-size: 120px 120px; }
+            .social-icon { width: 30px; height: 30px; }
         }
     </style>
 </head>
@@ -227,18 +246,34 @@
 
     <div class="page-content">
 
-        <!-- BARRA SUPERIOR DE CONTACTO -->
+        <!-- ====================================================== -->
+        <!-- BARRA SUPERIOR DE CONTACTO + REDES (FB, IG)            -->
+        <!-- ====================================================== -->
         <div class="bg-brand-red text-white text-xs md:text-sm py-2 px-4 border-b border-brand-gold">
-            <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-3">
                 <div class="flex items-center space-x-4 font-sub tracking-wider">
                     <span><i class="fas fa-phone-alt text-brand-gold mr-1"></i> Informes: <strong>940 291 212</strong></span>
                     <span class="hidden md:inline"><i class="fas fa-map-marker-alt text-brand-gold mr-1"></i> Sede: Colegio Claretiano - San Miguel (Av. Parque de las Leyendas 555)</span>
                 </div>
                 <div class="flex items-center space-x-3">
-                    <a href="https://www.facebook.com" target="_blank" class="hover:text-brand-gold transition" title="Facebook"><i class="fab fa-facebook text-base"></i></a>
-                    <a href="https://www.instagram.com" target="_blank" class="hover:text-brand-gold transition" title="Instagram"><i class="fab fa-instagram text-base"></i></a>
-                    <a href="https://www.tiktok.com" target="_blank" class="hover:text-brand-gold transition" title="TikTok"><i class="fab fa-tiktok text-base"></i></a>
-                    <a href="https://wa.me/51940291212?text=Hola%20Brother's%20School,%20quiero%20informes%20sobre%20el%20Verano%202027" target="_blank" class="bg-green-500 text-white font-bold px-3 py-0.5 rounded text-xs hover:bg-green-600 transition"><i class="fab fa-whatsapp mr-1"></i>WhatsApp Directo</a>
+                    <!-- Facebook (grupo) -->
+                    <a href="https://web.facebook.com/groups/701722693996189/?_rdc=1&_rdr"
+                       target="_blank" rel="noopener"
+                       class="social-icon" title="Facebook - Grupo oficial">
+                        <i class="fab fa-facebook-f text-xl"></i>
+                    </a>
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/club_brothers_school/?hl=en"
+                       target="_blank" rel="noopener"
+                       class="social-icon" title="Instagram @club_brothers_school">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <!-- WhatsApp directo -->
+                    <a href="https://wa.me/51940291212?text=Hola%20Brother's%20School,%20quiero%20informes%20sobre%20el%20Verano%202027"
+                       target="_blank"
+                       class="bg-green-500 text-white font-bold px-3 py-1 rounded text-xs hover:bg-green-600 transition flex items-center">
+                        <i class="fab fa-whatsapp mr-1 text-base"></i>WhatsApp Directo
+                    </a>
                 </div>
             </div>
         </div>
@@ -354,9 +389,7 @@
                 </div>
             </header>
 
-            <!-- ====================================================== -->
-            <!-- CARRUSEL PASARELA DE 10 BANNERS (EN INICIO)            -->
-            <!-- ====================================================== -->
+            <!-- CARRUSEL PASARELA DE 10 BANNERS (EN INICIO) -->
             <section class="py-16 px-4 max-w-7xl mx-auto">
                 <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
                     <div>
@@ -583,9 +616,7 @@
                     </div>
                 </div>
 
-                <!-- ====================================================== -->
-                <!-- GRILLA DE LOS 10 BANNERS (al final de Verano 2027)     -->
-                <!-- ====================================================== -->
+                <!-- GRILLA DE LOS 10 BANNERS (al final de Verano 2027) -->
                 <div class="mt-20 pt-12 border-t-2 border-brand-gold/30">
                     <div class="text-center mb-10">
                         <span class="font-sub text-brand-gold uppercase tracking-widest text-sm">Flyers Oficiales</span>
@@ -916,6 +947,23 @@
                     <span class="font-sport font-black text-2xl text-brand-gold">BROTHER'S SCHOOL BASKETBALL</span>
                 </div>
                 <p class="font-sub uppercase tracking-widest text-xs text-white">FORMACIÓN TÉCNICA • DISCIPLINA • RESULTADOS</p>
+
+                <!-- REDES EN FOOTER (más grandes) -->
+                <div class="flex justify-center items-center gap-4 py-2">
+                    <a href="https://web.facebook.com/groups/701722693996189/?_rdc=1&_rdr"
+                       target="_blank" rel="noopener"
+                       class="w-12 h-12 rounded-full bg-brand-red/80 border-2 border-brand-gold text-white flex items-center justify-center hover:bg-brand-gold hover:text-black transition text-2xl"
+                       title="Facebook - Grupo oficial">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.instagram.com/club_brothers_school/?hl=en"
+                       target="_blank" rel="noopener"
+                       class="w-12 h-12 rounded-full bg-brand-red/80 border-2 border-brand-gold text-white flex items-center justify-center hover:bg-brand-gold hover:text-black transition text-2xl"
+                       title="Instagram @club_brothers_school">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+
                 <p class="max-w-xl mx-auto text-xs">
                     Sede Principal: Colegio Claretiano - San Miguel (Av. Parque de las Leyendas 555) | Sede Alterna: Parque Chicana | WhatsApp: 940 291 212
                 </p>
