@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Administración | Brother's School</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: system-ui, sans-serif; background: #111; color: #eee; }
+        main { max-width: 1100px; margin: auto; padding: 16px; }
+        h1, h2 { color: #f5c518; }
+        input, select, textarea, button { font: inherit; padding: 8px; border-radius: 6px; border: 1px solid #555; background: #1c1c1c; color: #eee; }
+        button { background: #f5c518; color: #000; font-weight: 700; cursor: pointer; border: 0; }
+        button.secondary { background: #444; color: #eee; }
+        button.danger { background: #b91c1c; color: #fff; }
+        nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+        .scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #333; padding: 6px; text-align: left; vertical-align: top; }
+        td input { width: 100%; min-width: 90px; }
+        #login { max-width: 320px; margin: 15vh auto; display: flex; flex-direction: column; gap: 10px; }
+        #login[hidden], [hidden] { display: none !important; }
+        .banner { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+        .banner img { width: 70px; height: 88px; object-fit: cover; }
+        #status { min-height: 1.5em; color: #f5c518; }
+    </style>
+</head>
+<body>
+<main>
+    <p id="status" role="status"></p>
+
+    <form id="login">
+        <h1>Brother's School Admin</h1>
+        <input id="username" autocomplete="username" placeholder="Usuario" required>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Contraseña" required>
+        <button type="submit">Ingresar</button>
+    </form>
+
+    <div id="panel" hidden>
+        <nav>
+            <button data-tab="leads">Contactos</button>
+            <button data-tab="content">Contenido del sitio</button>
+            <button class="secondary" id="logout">Cerrar sesión</button>
+        </nav>
+
+        <section id="tab-leads">
+            <h2>Contactos</h2>
+            <div class="scroll">
+                <table>
+                    <thead><tr><th>Fecha</th><th>Apoderado</th><th>Alumno / Programa</th><th>Consulta</th><th>Seguimiento</th></tr></thead>
+                    <tbody id="leads"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="tab-content" hidden>
+            <h2>Banners (máximo 5)</h2>
+            <label><input type="checkbox" id="custom-banners"> Reemplazar los banners originales</label>
+            <div id="banners-editor">
+                <div id="banners"></div>
+                <label>Subir imagen (JPG, PNG, WEBP, 5 MB): <input type="file" id="upload" accept="image/jpeg,image/png,image/webp"></label>
+            </div>
+
+            <h2>Partidos de Brother's School</h2>
+            <label><input type="checkbox" id="custom-matches"> Reemplazar la tabla original</label>
+            <div id="matches-editor">
+                <div class="scroll">
+                    <table>
+                        <thead><tr><th>Día / Fecha</th><th>Hora</th><th>Cancha</th><th>Categoría</th><th>Partido</th><th></th></tr></thead>
+                        <tbody id="matches"></tbody>
+                    </table>
+                </div>
+                <button class="secondary" id="add-match">+ Partido</button>
+            </div>
+
+            <p><label><input type="checkbox" id="show-tournament"> Mostrar tarjetas destacadas y pestañas del torneo Copa Navidad</label></p>
+            <button id="publish">Publicar cambios</button>
+        </section>
+    </div>
+</main>
+
+<script src="../js/bschool-api.js"></script>
+<script>
+    const $ = id => document.getElementById(id);
+    const STATES = ['nuevo', 'contactado', 'inscrito', 'descartado'];
+    const MATCH_FIELDS = ['fecha', 'hora', 'cancha', 'categoria', 'partido'];
+    let token = sessionStorage.getItem('bschool-token');
+    let banners = [];
+
+    // Shown when the manager first decides to replace the built-in content.
+    const DEFAULT_BANNERS = ['Banner 01 • Verano 2027', 'Banner 02 • Programas', 'Banner 03 • Horarios',
+        'Banner 04 • Entrenamientos', 'Banner 05 • Preventa']
+        .map((caption, i) => ({ src: `img/banner${i + 1}.jpg`, caption }));
+
+    function el(tag, props = {}, ...children) {
+        const node = Object.assign(document.createElement(tag), props);
+        node.append(...children);
+        return node;
+    }
+
+    async function api(path, options = {}) {
+        const headers = { ...options.headers };
+        if (token) headers.Authorization = 'Bearer ' + token;
+        if (options.json) {
+            headers['Content-Type'] = 'application/json';
+            options.body = JSON.stringify(options.json);
+        }
+        let response;
+        try {
+            response = await fetch(window.BSCHOOL_API + '/api/bschool' + path, { ...options, headers });
+        } catch {
+            throw new Error('No se pudo conectar con el servidor.');
+        }
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+            if (response.status === 401 && path !== '/login') showLogin();
+            throw new Error(typeof data.detail === 'string' ? data.detail : 'Revisa los datos ingresados.');
+        }
+        return data;
+    }
+
+    async function run(action, success = '') {
+        $('status').textContent = 'Procesando…';
+        try {
+            await action();
+            $('status').textContent = success;
+        } catch (error) {
+            $('status').textContent = error.message;
+        }
+    }
+
+    function showLogin() {
+        token = null;
+        sessionStorage.removeItem('bschool-token');
+        $('panel').hidden = true;
+        $('login').hidden = false;
+        $('leads').replaceChildren();
+    }
+
+    async function loadPanel() {
+        await Promise.all([loadLeads(), loadContent()]);
+        $('login').hidden = true;
+        $('panel').hidden = false;
+    }
+
+    async function loadLeads() {
+        const { leads } = await api('/leads');
+        $('leads').replaceChildren(...leads.map(lead => {
+            const state = el('select', {}, ...STATES.map(s => el('option', { value: s, textContent: s })));
+            state.value = lead.estado;
+            const notes = el('input', { value: lead.notas, placeholder: 'Notas', maxLength: 2000 });
+            const save = el('button', { textContent: 'Guardar', onclick: () => run(
+                () => api('/leads/' + lead.id, { method: 'PATCH', json: { estado: state.value, notas: notes.value } }),
+                'Contacto actualizado.') });
+            const remove = el('button', { textContent: 'Borrar', className: 'danger', onclick: () => {
+                if (confirm('¿Borrar este contacto definitivamente?')) run(async () => {
+                    await api('/leads/' + lead.id, { method: 'DELETE' });
+                    await loadLeads();
+                }, 'Contacto borrado.');
+            } });
+            return el('tr', {},
+                el('td', { textContent: new Date(lead.created_at).toLocaleString('es-PE') }),
+                el('td', {}, lead.nombre, el('br'), el('a', { href: 'mailto:' + lead.email, textContent: lead.email, style: 'color:#f5c518' })),
+                el('td', {}, lead.alumno, el('br'), lead.programa),
+                el('td', { textContent: lead.mensaje }),
+                el('td', {}, state, notes, save, ' ', remove));
+        }));
+    }
+
+    function renderBanners() {
+        $('banners').replaceChildren(...banners.map((banner, i) => el('div', { className: 'banner' },
+            el('img', { src: window.bschoolImage(banner.src, '../'), alt: '' }),
+            el('input', { value: banner.caption, placeholder: 'Título', maxLength: 80,
+                oninput: event => { banner.caption = event.target.value; } }),
+            el('button', { textContent: '↑', className: 'secondary', disabled: i === 0, onclick: () => {
+                [banners[i - 1], banners[i]] = [banners[i], banners[i - 1]];
+                renderBanners();
+            } }),
+            el('button', { textContent: 'Quitar', className: 'danger', onclick: () => {
+                banners.splice(i, 1);
+                renderBanners();
+            } }))));
+    }
+
+    function addMatch(match = {}) {
+        const row = el('tr');
+        row.append(...MATCH_FIELDS.map(field => el('td', {},
+            el('input', { name: field, value: match[field] || '' }))));
+        row.append(el('td', {}, el('button', { textContent: 'Quitar', className: 'danger', onclick: () => row.remove() })));
+        $('matches').append(row);
+    }
+
+    function toggleEditors() {
+        $('banners-editor').hidden = !$('custom-banners').checked;
+        $('matches-editor').hidden = !$('custom-matches').checked;
+    }
+
+    async function loadContent() {
+        const content = await api('/content');
+        $('custom-banners').checked = content.banners !== null;
+        $('custom-matches').checked = content.matches !== null;
+        $('show-tournament').checked = content.show_tournament;
+        banners = content.banners || DEFAULT_BANNERS.map(b => ({ ...b }));
+        renderBanners();
+        $('matches').replaceChildren();
+        (content.matches || []).forEach(addMatch);
+        toggleEditors();
+    }
+
+    $('login').onsubmit = event => {
+        event.preventDefault();
+        run(async () => {
+            const data = await api('/login', { method: 'POST', json: { username: $('username').value, password: $('password').value } });
+            token = data.token;
+            sessionStorage.setItem('bschool-token', token);
+            $('password').value = '';
+            await loadPanel();
+        });
+    };
+
+    $('logout').onclick = () => { showLogin(); $('status').textContent = ''; };
+
+    document.querySelectorAll('[data-tab]').forEach(button => button.onclick = () => {
+        ['leads', 'content'].forEach(name => { $('tab-' + name).hidden = name !== button.dataset.tab; });
+    });
+
+    $('custom-banners').onchange = toggleEditors;
+    $('custom-matches').onchange = toggleEditors;
+    $('add-match').onclick = () => addMatch();
+
+    $('upload').onchange = event => {
+        const file = event.target.files[0];
+        if (!file) return;
+        run(async () => {
+            if (banners.length >= 5) throw new Error('Quita un banner antes de subir otro.');
+            const { src } = await api('/images', { method: 'POST', body: file, headers: { 'Content-Type': file.type } });
+            banners.push({ src, caption: '' });
+            renderBanners();
+        }, 'Imagen subida. Pulsa "Publicar cambios" para mostrarla.').finally(() => { event.target.value = ''; });
+    };
+
+    $('publish').onclick = () => run(async () => {
+        const matches = [...$('matches').rows].map(row => Object.fromEntries(
+            MATCH_FIELDS.map(field => [field, row.querySelector(`[name=${field}]`).value.trim()])));
+        if ($('custom-matches').checked && matches.some(m => !m.fecha || !m.partido)) {
+            throw new Error('Cada partido necesita fecha y partido.');
+        }
+        await api('/content', { method: 'PUT', json: {
+            banners: $('custom-banners').checked ? banners : null,
+            matches: $('custom-matches').checked ? matches : null,
+            show_tournament: $('show-tournament').checked,
+        } });
+    }, 'Cambios publicados.');
+
+    if (token) run(loadPanel);
+</script>
+</body>
+</html>
