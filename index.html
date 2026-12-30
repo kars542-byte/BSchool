@@ -227,31 +227,31 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                <div onclick="openLightbox('img/banner1.jpg', 1)" class="group cursor-pointer card-border bg-brand-gray rounded-xl overflow-hidden relative aspect-[4/5] flex items-center justify-center">
+                <div data-banner-card onclick="openLightbox('img/banner1.jpg', 1)" class="group cursor-pointer card-border bg-brand-gray rounded-xl overflow-hidden relative aspect-[4/5] flex items-center justify-center">
                     <img src="img/banner1.jpg" onerror="fallbackBanner(this, 1)" alt="Banner Promocional 1" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                     <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black via-black/80 to-transparent p-3">
                         <span class="font-sub text-xs text-brand-gold uppercase font-bold">Banner 01 • Verano 2027</span>
                     </div>
                 </div>
-                <div onclick="openLightbox('img/banner2.jpg', 2)" class="group cursor-pointer card-border bg-brand-gray rounded-xl overflow-hidden relative aspect-[4/5] flex items-center justify-center">
+                <div data-banner-card onclick="openLightbox('img/banner2.jpg', 2)" class="group cursor-pointer card-border bg-brand-gray rounded-xl overflow-hidden relative aspect-[4/5] flex items-center justify-center">
                     <img src="img/banner2.jpg" onerror="fallbackBanner(this, 2)" alt="Banner Promocional 2" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                     <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black via-black/80 to-transparent p-3">
                         <span class="font-sub text-xs text-brand-gold uppercase font-bold">Banner 02 • Programas</span>
                     </div>
                 </div>
-                <div onclick="openLightbox('img/banner3.jpg', 3)" class="group cursor-pointer card-border bg-brand-gray rounded-xl overflow-hidden relative aspect-[4/5] flex items-center justify-center">
+                <div data-banner-card onclick="openLightbox('img/banner3.jpg', 3)" class="group cursor-pointer card-border bg-brand-gray rounded-xl overflow-hidden relative aspect-[4/5] flex items-center justify-center">
                     <img src="img/banner3.jpg" onerror="fallbackBanner(this, 3)" alt="Banner Promocional 3" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                     <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black via-black/80 to-transparent p-3">
                         <span class="font-sub text-xs text-brand-gold uppercase font-bold">Banner 03 • Horarios</span>
                     </div>
                 </div>
-                <div onclick="openLightbox('img/banner4.jpg', 4)" class="group cursor-pointer card-border bg-brand-gray rounded-xl overflow-hidden relative aspect-[4/5] flex items-center justify-center">
+                <div data-banner-card onclick="openLightbox('img/banner4.jpg', 4)" class="group cursor-pointer card-border bg-brand-gray rounded-xl overflow-hidden relative aspect-[4/5] flex items-center justify-center">
                     <img src="img/banner4.jpg" onerror="fallbackBanner(this, 4)" alt="Banner Promocional 4" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                     <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black via-black/80 to-transparent p-3">
                         <span class="font-sub text-xs text-brand-gold uppercase font-bold">Banner 04 • Entrenamientos</span>
                     </div>
                 </div>
-                <div onclick="openLightbox('img/banner5.jpg', 5)" class="group cursor-pointer card-border bg-brand-gray rounded-xl overflow-hidden relative aspect-[4/5] flex items-center justify-center">
+                <div data-banner-card onclick="openLightbox('img/banner5.jpg', 5)" class="group cursor-pointer card-border bg-brand-gray rounded-xl overflow-hidden relative aspect-[4/5] flex items-center justify-center">
                     <img src="img/banner5.jpg" onerror="fallbackBanner(this, 5)" alt="Banner Promocional 5" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                     <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black via-black/80 to-transparent p-3">
                         <span class="font-sub text-xs text-brand-gold uppercase font-bold">Banner 05 • Preventa</span>
@@ -706,7 +706,7 @@
             </div>
 
             <!-- TARJETAS DESTACADAS: PARTIDOS DE BROTHERS SCHOOL -->
-            <div class="mb-12">
+            <div class="mb-12" id="tournament-cards">
                 <h3 class="font-sport font-black text-xl md:text-2xl text-brand-gold uppercase mb-4 flex items-center gap-2">
                     <i class="fas fa-star"></i> PARTIDOS DE BROTHER'S SCHOOL (U13 ZONA BLANCA)
                 </h3>
@@ -771,7 +771,7 @@
                                     <th class="p-3 border border-brand-gold/40">Partido</th>
                                 </tr>
                             </thead>
-                            <tbody class="text-sm text-gray-200 divide-y divide-gray-700">
+                            <tbody id="bs-matches" class="text-sm text-gray-200 divide-y divide-gray-700">
                                 <tr class="bg-brand-black/40">
                                     <td class="p-3 font-bold">Viernes 18 Dic 2026 (F1)</td>
                                     <td class="p-3 font-sport font-black text-brand-gold">17:00</td>
@@ -1237,6 +1237,9 @@
                                 <span>Tus datos están seguros. Al enviar, se generará una solicitud prioritaria para el administrador.</span>
                             </div>
 
+                            <!-- Honeypot: oculto para personas, lo completan los bots -->
+                            <input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden">
+
                             <button type="submit" class="w-full bg-brand-gold hover:bg-yellow-400 text-black font-sport font-black text-xl py-4 rounded-xl transition shadow-xl flex items-center justify-center gap-2">
                                 <i class="fas fa-paper-plane"></i> ENVIAR SOLICITUD Y RECIBIR INFORMACIÓN
                             </button>
@@ -1284,6 +1287,7 @@
     </a>
 
     <!-- SCRIPTS -->
+    <script src="js/bschool-api.js"></script>
     <script>
         // 1. Navegación entre subpáginas
         function showPage(pageId) {
@@ -1356,6 +1360,12 @@
         const heroImg = document.getElementById('hero-bg');
         if (heroImg) {
             setInterval(() => {
+                const published = window.bschoolHeroImages;
+                if (published) {
+                    currentHeroBanner = (currentHeroBanner % published.length) + 1;
+                    heroImg.src = published[currentHeroBanner - 1];
+                    return;
+                }
                 currentHeroBanner = (currentHeroBanner % 5) + 1;
                 const testImg = new Image();
                 testImg.onload = () => { heroImg.src = `img/banner${currentHeroBanner}.jpg`; };
@@ -1519,6 +1529,14 @@
             const numeroAdmin = "51940291212";
             const urlWhatsApp = `https://wa.me/${numeroAdmin}?text=${encodeURIComponent(texto)}`;
 
+            // Copia para /admin; WhatsApp se abre aunque la API no responda.
+            fetch(window.BSCHOOL_API + '/api/bschool/leads', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ nombre, email, alumno, programa, mensaje, website: document.getElementById('website').value }),
+                keepalive: true
+            }).catch(() => {});
+
             const successDiv = document.getElementById('form-success');
             successDiv.classList.remove('hidden');
 
@@ -1529,5 +1547,6 @@
             }, 600);
         });
     </script>
+    <script src="js/site-content.js"></script>
 </body>
 </html>
